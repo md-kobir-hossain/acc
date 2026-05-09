@@ -1,0 +1,441 @@
+/* ============================================= */
+/* Accounting Wizard Admin Panel - Complete CSS */
+/* ============================================= */
+
+/* ==================== */
+/* Variables & Base Styles
+/* ==================== */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #FFD700;
+    --accent-color: #3498db;
+    --light-bg: #f8f9fa;
+    --dark-text: #2c3e50;
+    --light-text: #7f8c8d;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --transition-fast: all 0.2s ease;
+    --transition-medium: all 0.3s ease;
+    --transition-slow: all 0.5s ease;
+    --border-radius: 12px;
+}
+
+body {
+    background: linear-gradient(135deg, #f0f4ff, #e4f0ec, #fef6e4, #f8e8ee);
+    background-size: 300% 300%;
+    animation: dreamyGradient 18s ease infinite;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: var(--dark-text);
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes dreamyGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ==================== */
+/* Typography
+/* ==================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.lead {
+    font-weight: 400;
+    color: var(--light-text);
+}
+
+.display-5 {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+
+.admin-container {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    margin: 2rem auto;
+    overflow: hidden;
+    position: relative;
+}
+
+.animated-heading {
+    background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease infinite;
+    font-weight: 800;
+    position: relative;
+}
+
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.animated-heading::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-radius: 2px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: translateX(-50%) scaleX(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scaleX(1.2);
+    }
+}
+
+.admin-header {
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.executive-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.executive-title {
+    font-size: 2.5rem;
+    position: relative;
+}
+
+.executive-subtitle {
+    font-size: 1.2rem;
+    color: var(--light-text);
+    margin-bottom: 2rem;
+}
+
+.session-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, #ffc107, #ff8f00);
+    color: #000;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+    transition: var(--transition-medium);
+}
+
+.session-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(255, 193, 7, 0.4);
+}
+
+/* ==================== */
+/* Floating Icons
+/* ==================== */
+.floating-icons {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.floating-icon {
+    position: absolute;
+    color: rgba(102, 126, 234, 0.1);
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-icon:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-icon:nth-child(2) {
+    top: 20%;
+    right: 15%;
+    animation-delay: 2s;
+}
+
+.floating-icon:nth-child(3) {
+    bottom: 15%;
+    left: 15%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* ==================== */
+/* Team Member Cards
+/* ==================== */
+.sweet-card {
+    border: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition-medium);
+    background: linear-gradient(145deg, #fdfdfc, #faf4f4, #fce9ec);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--card-shadow);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s forwards;
+}
+
+.sweet-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sweet-card .card-img-top {
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--secondary-color);
+    transition: var(--transition-medium);
+}
+
+.sweet-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.sweet-card .card-body {
+    padding: 1.5rem;
+}
+
+.sweet-card .card-title {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    position: relative;
+    display: inline-block;
+}
+
+.sweet-card .card-title::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 3px;
+    bottom: -5px;
+    left: 25%;
+    background: var(--secondary-color);
+    transform: scaleX(0);
+    transition: var(--transition-medium);
+}
+
+.sweet-card:hover .card-title::after {
+    transform: scaleX(1);
+}
+
+.sweet-card .card-text {
+    color: var(--light-text);
+    margin-bottom: 1.25rem;
+}
+
+/* ==================== */
+/* Social Icons
+/* ==================== */
+
+a,
+a:visited,
+a:hover,
+a:active {
+    text-decoration: none;
+}
+
+.sweet-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.sweet-icons a {
+    color: var(--light-text);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.sweet-icons a::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(52, 152, 219, 0.1));
+    border-radius: 50%;
+    transform: scale(0);
+    transition: var(--transition-fast);
+}
+
+.sweet-icons a:hover::before {
+    transform: scale(1);
+}
+
+.sweet-icons a:hover {
+    color: white;
+    transform: translateY(-3px);
+}
+
+.social-icon {
+    display: inline-block;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.3s;
+    color: white;
+}
+
+.social-icon.facebook:hover {
+    background-color: #2b69ef;
+}
+
+.social-icon.instagram:hover {
+    background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+}
+
+.social-icon.linkedin:hover {
+    background-color: #0077B5;
+}
+
+
+
+.sweet-icons a[href*="facebook"]:hover {
+    background-color: #2b69ef;
+}
+
+.sweet-icons a[href*="instagram"]:hover {
+    background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+}
+
+.sweet-icons a[href*="linkedin"]:hover {
+    background-color: #0077B5;
+}
+
+
+
+/* ==================== */
+/* Animations & Effects
+/* ==================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scroll-fade {
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-fade.visible {
+    opacity: 1;
+}
+
+/* ==================== */
+/* Responsive Adjustments
+/* ==================== */
+@media (max-width: 768px) {
+    .admin-container {
+        margin: 1rem;
+        border-radius: 15px;
+    }
+
+    .executive-title {
+        font-size: 2rem;
+    }
+
+    .sweet-card {
+        width: 100% !important;
+    }
+}
+
+/* ==================== */
+/* No Data State
+/* ==================== */
+.nodata {
+    text-align: center;
+    padding: 4rem;
+    color: var(--light-text);
+}
+
+/* ==================== */
+/* Buttons
+/* ==================== */
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: var(--transition-medium);
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+}
